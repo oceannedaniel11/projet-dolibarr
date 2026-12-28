@@ -1,0 +1,31 @@
+name: Test CI-CD LER2TELECOM
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Verifier PHP
+        run: php -l ci-cd-demo/index.php
+
+      - name: Deployer sur LWS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.LWS_HOST }}
+          username: ${{ secrets.LWS_USER }}
+          password: ${{ secrets.LWS_PASSWORD }}
+          local-dir: ./ci-cd-demo/
+          server-dir: /pre-prod.ler2telecom.com/ci-cd-demo/
