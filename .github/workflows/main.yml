@@ -1,22 +1,38 @@
-name: Deploiement Automatique Pre-prod
+
+name: Deploiement Automatique Pre-prod LER2TELECOM
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+    paths:
+      - 'ci-cd-demo/**'
+      - '.github/workflows/main.yml'
 
 jobs:
   web-deploy:
-    name: Deployer vers la Pre-prod LWS
+    name: Deployer la demo CI/CD vers LER2TELECOM
     runs-on: ubuntu-latest
+
     steps:
-      - name: Recuperer le code du projet
+      - name: Recuperer le code
         uses: actions/checkout@v4
 
-      - name: Envoyer les fichiers sur le sous-domaine de pre-prod via FTP
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Verifier la syntaxe PHP
+        run: |
+          php -l ci-cd-demo/index.php
+          php -l ci-cd-demo/health.php
+
+      - name: Deployer vers LWS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.LWS_HOST }}
           username: ${{ secrets.LWS_USER }}
           password: ${{ secrets.LWS_PASSWORD }}
-          # Le dossier exact de votre sous-domaine sur LWS
-          server-dir: /pre-prod.ler2telecom.com/
+          local-dir: ./ci-cd-demo/
+          server-dir: /pre-prod.ler2telecom.com/ci-cd-demo/
