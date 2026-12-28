@@ -1,6 +1,5 @@
 
 <?php
-declare(strict_types=1);
 
 $releaseFile = __DIR__ . '/release.json';
 $release = [
