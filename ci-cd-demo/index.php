@@ -1,8 +1,8 @@
 
 <?php
 $version = '1.0.2';
-$commit = getenv('GITHUB_SHA') ?: 'Information non disponible';
-$commit = substr($commit, 0, 7);
+$deploymentInfo = require __DIR__ . '/deployment-info.php';
+$commit = $deploymentInfo['commit'] ?? 'Non disponible';
 
 $php = PHP_VERSION;
 $serveur = $_SERVER['SERVER_SOFTWARE'] ?? 'Non communiqué';
