@@ -40,7 +40,17 @@ jobs:
           php -l ci-cd-demo/index.php
           echo "Aucune erreur de syntaxe PHP detectee."
 
-      # 5. Deploiement uniquement si les controles passent
+      # 5. Generation de l'identifiant du commit
+      - name: Generer les informations du deploiement
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          printf "<?php\nreturn ['commit' => '%s'];\n" "$SHORT_SHA" > ci-cd-demo/deployment-info.php
+          php -l ci-cd-demo/deployment-info.php
+          echo "Identifiant du commit genere : $SHORT_SHA"
+
+      # 6. Deploiement vers LWS
       - name: Deployer vers LWS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -49,3 +59,4 @@ jobs:
           password: ${{ secrets.LWS_PASSWORD }}
           local-dir: ./ci-cd-demo/
           server-dir: /pre-prod.ler2telecom.com/ci-cd-demo/
+
