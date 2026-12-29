@@ -61,7 +61,7 @@ $date = date('d/m/Y H:i:s');
 <main>
     <p>ENVIRONNEMENT DE PRÉPRODUCTION</p>
 
-    <h2>Portail de validation CI/CD</h2>
+   <h2>Plateforme de validation et de déploiement automatisé</h2>
 
     <h3 class="success">✓ Déploiement effectué avec succès</h3>
 
