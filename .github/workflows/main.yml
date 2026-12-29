@@ -11,29 +11,36 @@ on:
 
 jobs:
   web-deploy:
-    name: Deployer la demo CI/CD vers LER2TELECOM
+    name: Controle et deploiement CI/CD LER2TELECOM
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Recuperation du code source
       - name: Recuperer le code
         uses: actions/checkout@v4
 
-      - name: Verifier la presence du fichier
+      # 2. Verification des fichiers
+      - name: Verifier la presence des fichiers
         run: |
-          echo "Contenu du dépôt :"
-          ls -la
-          echo "Contenu de ci-cd-demo :"
-          ls -la ci-cd-demo
+          echo "Verification du dossier de demonstration..."
           test -f ci-cd-demo/index.php
+          echo "Fichier index.php present."
+          ls -la ci-cd-demo
 
-      - name: Installer PHP
+      # 3. Installation de PHP
+      - name: Installer PHP 8.3
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
 
+      # 4. Controle de syntaxe PHP
       - name: Verifier la syntaxe PHP
-        run: php -l ci-cd-demo/index.php
+        run: |
+          echo "Controle du fichier index.php..."
+          php -l ci-cd-demo/index.php
+          echo "Aucune erreur de syntaxe PHP detectee."
 
+      # 5. Deploiement uniquement si les controles passent
       - name: Deployer vers LWS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
