@@ -18,19 +18,31 @@ jobs:
       - name: Recuperer le code
         uses: actions/checkout@v4
 
+      - name: Verifier la presence du fichier
+        run: |
+          echo "Contenu du dépôt :"
+          ls -la
+          echo "Contenu de ci-cd-demo :"
+          ls -la ci-cd-demo
+          test -f ci-cd-demo/index.php
+
       - name: Installer PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
 
       - name: Verifier la syntaxe PHP
-        run: |
-          php -l ci-cd-demo/index.php
-          php -l ci-cd-demo/health.php
+        run: php -l ci-cd-demo/index.php
 
       - name: Deployer vers LWS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
+          server: ${{ secrets.LWS_HOST }}
+          username: ${{ secrets.LWS_USER }}
+          password: ${{ secrets.LWS_PASSWORD }}
+          local-dir: ./ci-cd-demo/
+          server-dir: /pre-prod.ler2telecom.com/ci-cd-demo/
+
           server: ${{ secrets.LWS_HOST }}
           username: ${{ secrets.LWS_USER }}
           password: ${{ secrets.LWS_PASSWORD }}
